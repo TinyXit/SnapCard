@@ -9,7 +9,7 @@ SnapCard 是自由软件，使用 **GNU General Public License v3.0（GPL-3.0-on
 - 安装包下载：Gitee 发行版 <https://gitee.com/ctsq/SnapCard/releases> / GitHub Releases <https://github.com/TinyAII/SnapCard/releases>
 - 问题反馈：请在对应平台的 Issues 中说明系统版本、SnapCard 版本、复现步骤和相关日志（日志可能包含本机路径，请先自行检查）。
 
-## 当前版本：v0.9.4
+## 当前版本：v0.9.5
 
 安装版通过 NSIS 安装到当前用户目录，可选择安装路径。解压后的程序只需要与同目录的 `DirectML.dll` 配套；完整 GPL 许可证随安装目录分发。
 
@@ -62,7 +62,7 @@ cargo tauri build --bundles nsis
 ```
 
 - 可执行文件：`src-tauri/target/release/snapcard.exe`
-- 安装器：`src-tauri/target/release/bundle/nsis/SnapCard_0.9.4_x64-setup.exe`
+- 安装器：`src-tauri/target/release/bundle/nsis/SnapCard_0.9.5_x64-setup.exe`
 - 运行测试：`cargo test --manifest-path src-tauri/Cargo.toml --lib`
 - `src-tauri/models/` 是离线 OCR 模型与字典；`src-tauri/DirectML.dll` 是 ONNX Runtime 的 DirectML 后端运行库，构建后需与 exe 同目录。
 - 安装后的程序使用 `--settings` 打开设置、`--capture` 作为截图冒烟入口、`--autostart` 静默驻留托盘。运行日志在 `%APPDATA%\SnapCard\snapcard.log`。

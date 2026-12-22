@@ -518,7 +518,12 @@ pub fn install_downloaded_update(app: &AppHandle) -> Result<(), String> {
         use std::process::{Command, Stdio};
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
         let script_path = crate::data_dir().join("updates").join("install-update.ps1");
-        std::fs::write(&script_path, script).map_err(|e| format!("写入更新助手脚本失败：{e}"))?;
+        // Windows PowerShell 5.1 对无 BOM 脚本按系统 ANSI 解码；安装路径常含中文（如 E:\截图\SnapCard），
+        // 必须带 UTF-8 BOM，否则助手脚本读坏路径而静默无法升级。
+        let mut script_bytes = Vec::with_capacity(script.len() + 3);
+        script_bytes.extend_from_slice(&[0xEF, 0xBB, 0xBF]);
+        script_bytes.extend_from_slice(script.as_bytes());
+        std::fs::write(&script_path, script_bytes).map_err(|e| format!("写入更新助手脚本失败：{e}"))?;
         let ps = std::env::var("SystemRoot")
             .map(|r| format!("{r}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"))
             .unwrap_or_else(|_| "powershell.exe".to_string());
