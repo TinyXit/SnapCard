@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnapCard</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg"></canvas>
+    <canvas id="mask"></canvas>
+    <canvas id="anno"></canvas>
+
+    <div id="empty-hint">
+      拖动框选区域 · 单击高亮窗口 · <kbd>Enter</kbd> 复制选区/整屏 · <kbd>Ctrl</kbd>+<kbd>A</kbd> 全屏 · <kbd>Esc</kbd> 取消
+    </div>
+    <div id="win-tip" class="hidden"></div>
+    <div id="size-label" class="hidden"></div>
+    <div id="hints" class="hidden"></div>
+    <div id="side-rail" class="hidden"></div>
+    <div id="toolbar" class="hidden"></div>
+    <div id="popover" class="hidden"></div>
+
+    <div id="magnifier" class="hidden">
+      <canvas id="mag-canvas" width="110" height="110"></canvas>
+      <div id="mag-info"></div>
+    </div>
+
+    <textarea id="text-input" class="hidden" spellcheck="false" autocomplete="off" placeholder="输入文字，Enter 完成"></textarea>
+    <div id="toast" class="hidden"></div>
+    <div id="loading" class="hidden">SnapCard</div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>

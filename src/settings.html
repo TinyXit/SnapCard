@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SnapCard 设置</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-icon" src="icon.png" alt="SnapCard" />
+        <div>
+          <div class="brand-name">SnapCard</div>
+      <div class="brand-sub">偏好设置 <span class="ver">v0.9.4</span></div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="设置分类">
+        <button class="nav-item active" data-tab="general" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 13a7.7 7.7 0 0 0 .05-2l1.6-1.25-1.8-3.1-1.9.75a7.4 7.4 0 0 0-1.72-1L15.3 4.3h-3.6l-.34 2.1a7.4 7.4 0 0 0-1.72 1l-1.9-.75-1.8 3.1L7.55 11a7.7 7.7 0 0 0 .05 2l-1.61 1.25 1.8 3.1 1.9-.75c.52.42 1.1.76 1.72 1l.34 2.1h3.6l.33-2.1a7.4 7.4 0 0 0 1.72-1l1.9.75 1.8-3.1L19.4 13Z"/></svg>
+          <span>通用</span>
+        </button>
+        <button class="nav-item" data-tab="hotkeys" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17 10h.01M8 14h8"/></svg>
+          <span>快捷键</span>
+        </button>
+        <button class="nav-item" data-tab="capture" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/></svg>
+          <span>截图与取色</span>
+        </button>
+        <button class="nav-item" data-tab="annotate" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a1.8 1.8 0 0 1 2.5 0l.9.9a1.8 1.8 0 0 1 0 2.5L8.6 18.8 4 20Z"/><path d="M14.5 6.1l3.4 3.4"/></svg>
+          <span>标注默认值</span>
+        </button>
+        <button class="nav-item" data-tab="save" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+          <span>保存与导出</span>
+        </button>
+        <button class="nav-item" data-tab="history" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 8.5"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span>历史记录</span>
+        </button>
+        <button class="nav-item" data-tab="ocr" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M9 16l3-8 3 8M10.1 13.5h3.8"/></svg>
+          <span>OCR 与翻译</span>
+        </button>
+        <button class="nav-item" data-tab="about" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></svg>
+          <span>关于</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-tip">截图热键</div>
+        <div class="side-key"><kbd id="sideHotkey">F1</kbd><span>随时开始截图</span></div>
+        <div class="side-note">左键点托盘图标也能截图<br />所有更改自动保存</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">通用</h1>
+          <p id="pageDesc">启动方式与托盘图标位置</p>
+        </div>
+        <div id="saveStatus" class="save-status ok"><span class="dot"></span><span id="statusText">已加载</span></div>
+      </header>
+
+      <div class="content" id="content">
+        <!-- 通用 -->
+        <section class="panel" data-panel="general">
+          <div class="card">
+            <div class="row">
+              <div class="row-text">
+                <div class="label">开机自动启动</div>
+                <div class="hint">登录 Windows 后在系统托盘中静默启动，不弹设置页，随时按热键截图</div>
+              </div>
+              <label class="switch" title="开机自动启动">
+                <input type="checkbox" id="autoStart" />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">固定显示在任务栏右下角</div>
+                <div class="hint">关闭（默认）：图标收进任务栏 <b>^</b>「小托盘」的隐藏图标面板，不占用右下角常驻位置；开启：像以前一样直接挂在时钟旁的通知区域</div>
+              </div>
+              <label class="switch" title="固定显示在任务栏右下角">
+                <input type="checkbox" id="trayPinned" />
+                <span class="track"></span>
+              </label>
+            </div>
+          </div>
+          <div class="note-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></svg>
+            <div>托盘图标默认收进任务栏 <b>^</b> 小托盘的隐藏图标面板，不挂在右下角；点开 <b>^</b> 后 <b>单击 = 截图</b>（稍等系统双击间隔确认），<b>双击 = 打开设置</b>，右键菜单 = 截图 / 设置… / 退出。改上面的开关可把它固定到时钟旁。<b>双击桌面/开始菜单的 SnapCard 快捷方式也会直接打开本设置页，不再触发截图。</b></div>
+          </div>
+          <div class="note-card soft">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z"/></svg>
+            <div>截图快捷键默认 <b>F1</b>；在左侧 <b>「快捷键」</b> 分类里可以点击后直接按新组合键录制，也可修改截图和贴图窗口的操作快捷键。</div>
+          </div>
+        </section>
+
+        <!-- 快捷键 -->
+        <section class="panel" data-panel="hotkeys" hidden>
+          <div class="card shortcut-hero">
+            <div class="shortcut-hero-text">
+              <div class="label">全局截图快捷键</div>
+              <div class="hint">点击右侧按钮后按下新的组合键（Esc 取消）。支持 F1–F24、Print Screen，或带两个及以上修饰键的组合（如 Ctrl+Alt+S、Ctrl+Shift+K）；修改后立即注销旧热键并注册新热键。若与其它程序的全局热键冲突，注册失败结果会写入日志。</div>
+            </div>
+            <div class="shortcut-hero-side">
+              <button type="button" class="key-recorder hero-recorder" id="globalHotkeyBtn" title="点击后按下新的全局截图快捷键">
+                <kbd id="globalHotkeyText">F1</kbd>
+                <span id="globalHotkeyHint">点击录制</span>
+              </button>
+              <button type="button" class="btn small ghost key-reset-hero" id="globalHotkeyReset" title="恢复默认 F1">恢复 F1</button>
+            </div>
+          </div>
+          <div class="note-card" id="shortcutMessage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></svg>
+            <div>点击任意快捷键按钮即可录制：按 <b>Esc</b> 取消；若组合已被其它动作占用会提示冲突（截图操作与标注工具共用按键池，贴图窗口单独一组）。操作快捷键只在下一次截图 / 贴图按键时生效，所有更改即时保存。</div>
+          </div>
+          <div class="card shortcut-hero">
+            <div class="shortcut-hero-text">
+              <div class="label">重截上次区域</div>
+              <div class="hint">全局热键，默认 <b>F3</b>：立即打开上一次成功导出/贴图的同一块选区。也可在托盘右键菜单或「截图与取色」中点击按钮触发；需先完成过一次截图。</div>
+            </div>
+            <div class="shortcut-hero-side">
+              <button type="button" class="key-recorder hero-recorder" id="repeatHotkeyBtn" title="点击后按下新的重截上次区域快捷键">
+                <kbd id="repeatHotkeyText">F3</kbd><span id="repeatHotkeyHint">点击录制</span>
+              </button>
+              <button type="button" class="btn small ghost key-reset-hero" id="repeatHotkeyReset" title="恢复默认 F3">恢复 F3</button>
+            </div>
+          </div>
+          <div id="shortcutFeedback" class="shortcut-message-foot" role="status" aria-live="polite"></div>
+          <div id="shortcutGroups"></div>
+        </section>
+
+        <!-- 截图与取色 -->
+        <section class="panel" data-panel="capture" hidden>
+          <div class="card">
+            <div class="row">
+              <div class="row-text">
+                <div class="label">显示像素放大镜</div>
+                <div class="hint">选取时在选区右下角显示 11×11 像素网格、蓝色十字线与取色面板（无选区时跟随鼠标）</div>
+              </div>
+              <label class="switch" title="显示像素放大镜">
+                <input type="checkbox" id="showMagnifier" />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">显示快捷键提示面板</div>
+                <div class="hint">每次开始截图时在左下角显示快捷键面板；截图过程中随时可按 <b>H</b> 临时隐藏 / 显示</div>
+              </div>
+              <label class="switch" title="显示快捷键提示面板">
+                <input type="checkbox" id="showHints" />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">默认取色格式</div>
+                <div class="hint">放大镜与 <b>C</b> 复制颜色时使用的文本格式；截图时按 <b>Shift+C</b> 可在 RGB / HEX / HSL 间循环切换</div>
+              </div>
+              <select id="colorFormat" class="select" aria-label="默认取色格式">
+                <option value="0">RGB · rgb(101, 108, 127)</option>
+                <option value="1">HEX · #656C7F</option>
+                <option value="2">HSL · hsl(224, 11%, 45%)</option>
+              </select>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">定时截图</div>
+                <div class="hint">按截图热键或单击托盘截图后先等待指定秒数，再隐藏窗口抓取；期间不会被重复触发。重截上次区域不受延时影响。</div>
+              </div>
+              <select id="screenshotDelay" class="select" aria-label="定时截图延时">
+                <option value="0">立即截图</option><option value="3">3 秒</option><option value="5">5 秒</option><option value="10">10 秒</option>
+              </select>
+            </div>
+          </div>
+          <div class="card mini">
+            <div class="mini-title">重截上次区域</div>
+            <div class="row"><div class="row-text"><div class="hint">记住最近一次复制、保存或贴图的选区，独立于新截图。默认全局热键 <b>F3</b>（可在「快捷键」修改），截图激活后工具条「更多 → 重截上次区域」与托盘菜单也可触发。</div></div><button class="btn small" id="repeatNowBtn" type="button">立即重截</button></div>
+          </div>
+          <div class="note-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 12h8M12 8v8"/></svg>
+            <div>关闭放大镜后，取色面板与 <b>C</b> 复制颜色值也随之停用，但标注、OCR 与导出不受影响。</div>
+          </div>
+        </section>
+
+        <!-- 标注默认值 -->
+        <section class="panel" data-panel="annotate" hidden>
+          <div class="card">
+            <div class="row">
+              <div class="row-text">
+                <div class="label">默认标注颜色</div>
+                <div class="hint">每次开始新截图时选中的颜色；截图过程中仍可随时点工具条色板切换</div>
+              </div>
+              <div class="swatches" id="swatches" role="group" aria-label="默认标注颜色">
+                <button class="swatch" data-color="#FF3B30" data-name="红" style="--c:#FF3B30" type="button" title="红" aria-label="红"></button>
+                <button class="swatch" data-color="#FFCC00" data-name="黄" data-light="1" style="--c:#FFCC00" type="button" title="黄" aria-label="黄"></button>
+                <button class="swatch" data-color="#34C759" data-name="绿" style="--c:#34C759" type="button" title="绿" aria-label="绿"></button>
+                <button class="swatch" data-color="#0A84FF" data-name="蓝" style="--c:#0A84FF" type="button" title="蓝" aria-label="蓝"></button>
+                <button class="swatch" data-color="#FFFFFF" data-name="白" data-light="1" style="--c:#FFFFFF" type="button" title="白" aria-label="白"></button>
+                <button class="swatch" data-color="#111111" data-name="黑" style="--c:#111111" type="button" title="黑" aria-label="黑"></button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">默认线宽</div>
+                <div class="hint">作用于矩形、椭圆、箭头、直线、画笔与文字描边；工具条上的粗细按钮可临时切换</div>
+              </div>
+              <div class="segmented" id="widthSeg" role="group" aria-label="默认线宽">
+                <button data-width="0" type="button" title="细 · 3px"><i class="w-dot" style="width:6px;height:6px"></i>细</button>
+                <button data-width="1" type="button" title="中 · 6px"><i class="w-dot" style="width:10px;height:10px"></i>中</button>
+                <button data-width="2" type="button" title="粗 · 10px"><i class="w-dot" style="width:15px;height:15px"></i>粗</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">默认文字字号</div>
+                <div class="hint">按 <b>T</b> 在选区落字时的初始大小；工具条文字组 ▾ 也可随时切换 16 / 22 / 30 / 40 px</div>
+              </div>
+              <div class="segmented size-seg" id="sizeSeg" role="group" aria-label="默认文字字号">
+                <button data-size="16" type="button" title="16 px"><span style="font-size:12px">A</span><em>16</em></button>
+                <button data-size="22" type="button" title="22 px"><span style="font-size:15px">A</span><em>22</em></button>
+                <button data-size="30" type="button" title="30 px"><span style="font-size:19px">A</span><em>30</em></button>
+                <button data-size="40" type="button" title="40 px"><span style="font-size:23px">A</span><em>40</em></button>
+              </div>
+            </div>
+          </div>
+          <div class="note-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a1.8 1.8 0 0 1 2.5 0l.9.9a1.8 1.8 0 0 1 0 2.5L8.6 18.8 4 20Z"/><path d="M14.5 6.1l3.4 3.4"/></svg>
+            <div>这四项只在开始新截图时恢复为默认值；已经画好的标注不会被设置更改。橡皮擦 <b>X</b>、直线 <b>L</b>、序号 <b>N</b> 等快捷键保持不变。</div>
+          </div>
+        </section>
+
+        <!-- 保存与导出 -->
+        <section class="panel" data-panel="save" hidden>
+          <div class="card">
+            <div class="row">
+              <div class="row-text">
+                <div class="label">默认保存目录</div>
+                <div class="hint">自动保存在 SnapCard 安装所在盘，不默认丢到 C 盘。装在非系统盘时使用安装目录同级的「SnapCard截图」文件夹（如 E:\截图\SnapCard截图），不放在程序目录内，卸载不会删除照片；也可手动改到其它位置。</div>
+              </div>
+            </div>
+            <div class="dir-row">
+              <div class="dir-path" id="saveDir" title="">未设置（每次弹出另存为窗口）</div>
+              <button class="btn small" id="pickDir" type="button">选择目录…</button>
+              <button class="btn small ghost" id="clearDir" type="button" title="恢复到安装盘上的默认保存目录">恢复默认</button>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">自动静默保存</div>
+                <div class="hint">按 <b>Ctrl+S</b>（或工具条另存为）时不再弹窗，直接按上方格式与质量写入默认保存目录；重名自动追加 _2、_3…</div>
+              </div>
+              <label class="switch" title="自动静默保存">
+                <input type="checkbox" id="autoSave" />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">保存成功后同时复制图像</div>
+                <div class="hint">默认开启。按 <b>Ctrl+S</b>、工具条保存箭头或在工作台点保存时，文件真正写入成功后，自动把同一张最终成图写入剪贴板，可直接粘贴。取消保存或保存失败不会改动剪贴板；关闭后仅保存文件。</div>
+              </div>
+              <label class="switch" title="保存成功后同时复制图像">
+                <input type="checkbox" id="copyAfterSave" />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">使用 SnapCard 保存工作台</div>
+                <div class="hint">开启后按 <b>Ctrl+S</b> 打开独立「保存图像」窗口：可切换原图 / 导出效果预览、调整目录文件名、格式质量与输出尺寸，实时预估体积；保存后可打开文件夹、复制图像文件或路径。默认关闭，优先于静默保存；不影响 Enter 复制成图。</div>
+              </div>
+              <label class="switch" title="启用保存图像工作台">
+                <input type="checkbox" id="saveWorkbench" />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">保存后显示完成页</div>
+                <div class="hint">在工作台保存成功后停留在「图像已保存」，提供打开文件夹、复制图像文件、复制文件路径与完成按钮；也可在完成页底部随时更改。</div>
+              </div>
+              <label class="switch" title="保存后显示完成页">
+                <input type="checkbox" id="saveWorkbenchShowResult" />
+                <span class="track"></span>
+              </label>
+            </div>
+          </div>
+          <div class="note-card" id="autoSaveNote">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+            <div id="autoSaveText">未设置默认保存目录时，自动保存不会生效；<b>Ctrl+S</b> 仍会弹出另存为窗口。</div>
+          </div>
+          <div class="card mini">
+            <div class="mini-title">其它导出方式</div>
+            <div class="kv"><span>复制成图到剪贴板</span><b>Enter</b><span class="kv-desc">合成选区与标注写入 PNG + CF_DIBV5</span></div>
+            <div class="kv"><span>另存为图像</span><b>Ctrl+S</b><span class="kv-desc">按设置打开保存工作台、静默保存或系统保存框</span></div>
+            <div class="kv"><span>置顶贴图</span><b>Ctrl+T</b><span class="kv-desc">贴到鼠标附近，可拖动、缩放、调透明度</span></div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <div class="row-text"><div class="label">保存格式</div><div class="hint">仅影响另存为与自动保存；复制到剪贴板仍使用无损 PNG。历史始终保留原始截图，可在历史窗口再次导出。</div></div>
+              <select id="imageFormat" class="select" aria-label="保存格式">
+                <option value="png">PNG · 无损</option><option value="jpeg">JPEG · 有损 / 体积小</option><option value="webp">WebP · 有损 / 体积更小</option>
+              </select>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text"><div class="label">压缩质量</div><div class="hint">JPEG / WebP 有损质量 20–100；数值越高越清晰、文件越大。PNG 不使用此值。</div></div>
+              <div class="num-wrap"><input type="number" id="imageQuality" min="20" max="100" step="1" value="90" aria-label="压缩质量" /><span>%</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <div class="row-text"><div class="label">截图美化</div><div class="hint">导出、复制、保存与贴图时给画面加渐变背景、留白、圆角和柔和阴影；原始截图与 OCR 输入不受影响。默认关闭。</div></div>
+              <label class="switch" title="启用截图美化"><input type="checkbox" id="beautyEnabled" /><span class="track"></span></label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text"><div class="label">留白边距</div><div class="hint">四周追加的背景宽度，同时提供阴影与水印空间（8–96 px）。</div></div>
+              <div class="num-wrap"><input type="number" id="beautyPadding" min="8" max="96" step="1" value="32" /><span>px</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text"><div class="label">圆角半径</div><div class="hint">只裁切导出图四角，不修改原图（0–64 px，且不超过留白的一半）。</div></div>
+              <div class="num-wrap"><input type="number" id="beautyRadius" min="0" max="64" step="1" value="16" /><span>px</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text"><div class="label">柔和阴影</div><div class="hint">在截图下方叠加偏移的柔和暗影，增强背景与卡片的层次。</div></div>
+              <label class="switch"><input type="checkbox" id="beautyShadow" /><span class="track"></span></label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text"><div class="label">背景渐变</div><div class="hint">自动按画面尺寸施加对角渐变。</div></div>
+              <select id="beautyGradient" class="select"><option value="aurora">极光 · 靛蓝 → 玫红</option><option value="ocean">海洋 · 天蓝 → 深蓝</option><option value="sunset">日落 · 橙 → 洋红</option><option value="forest">森林 · 薄荷 → 深绿</option><option value="slate">岩灰 · 浅灰蓝</option></select>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text"><div class="label">SnapCard 水印</div><div class="hint">在底部留白右侧绘制小号品牌水印；留白不足 20 px 时不显示。默认开启。</div></div>
+              <label class="switch"><input type="checkbox" id="beautyWatermark" /><span class="track"></span></label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 历史记录 -->
+        <section class="panel" data-panel="history" hidden>
+          <div class="card">
+            <div class="row">
+              <div class="row-text">
+                <div class="label">保存截图历史</div>
+                <div class="hint">复制、另存为或置顶贴图成功时，把合成后的 PNG 与缩略图保存在本机；关闭后不再写入新截图，已有历史不会被删除。</div>
+              </div>
+              <label class="switch" title="保存截图历史">
+                <input type="checkbox" id="historyEnabled" />
+                <span class="track"></span>
+              </label>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">最多保留张数</div>
+                <div class="hint">超出上限自动删除最旧的历史原图与缩略图；范围 <b>1–200</b> 张，修改后立即清理多余条目。</div>
+              </div>
+              <div class="num-wrap"><input type="number" id="historyLimit" min="1" max="200" step="1" value="30" aria-label="历史保留张数" /><span>张</span></div>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text">
+                <div class="label">历史保存目录</div>
+          <div class="hint">默认保存在 SnapCard 安装所在盘的 <b>SnapCard历史</b> 文件夹（如 <b>E:\截图\SnapCard历史</b>），不默认占用 C 盘，也与对外保存的截图分开。选择自定义目录后立即改用新位置，已有文件留在原目录不会自动搬迁。</div>
+              </div>
+            </div>
+            <div class="dir-row">
+          <div class="dir-path" id="historyDir" title="">正在读取历史目录…</div>
+              <button class="btn small" id="pickHistoryDir" type="button">选择目录…</button>
+              <button class="btn small ghost" id="clearHistoryDir" type="button">恢复默认</button>
+            </div>
+          </div>
+          <div class="card mini history-card">
+            <div class="mini-title">当前历史</div>
+            <div class="history-summary">
+              <div><b id="historyCount">…</b><span>张已保存</span></div>
+              <div class="history-summary-note">只列出 SnapCard 历史索引里的截图；清空只删除这些自有文件，不动目录里的其它内容。</div>
+            </div>
+            <div class="history-buttons">
+              <button class="btn primary" id="openHistoryBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 8.5"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/></svg>
+                打开历史记录窗口
+              </button>
+              <button class="btn small" id="openHistoryDirBtn" type="button">打开历史目录</button>
+              <button class="btn small ghost danger" id="clearHistoryBtn" type="button">清空历史记录</button>
+            </div>
+          </div>
+          <div class="note-card soft">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3Z"/></svg>
+            <div>历史记录窗口支持 <b>缩略图预览、复制、另存为、置顶贴图、删除与重新标注</b>；也可以从托盘右键菜单「历史记录…」直接打开。重新标注会把历史图片送回覆盖层，可继续画标注、再复制或贴图。</div>
+          </div>
+        </section>
+
+        <!-- OCR -->
+        <section class="panel" data-panel="ocr" hidden>
+          <div class="ocr-hero card">
+            <div class="ocr-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M9 16l3-8 3 8M10.1 13.5h3.8"/></svg>
+            </div>
+            <div class="ocr-hero-text">
+              <div class="ocr-title">PP-OCRv6 准识别 + 截屏翻译 <span class="pill-ok"><i></i>OCR 离线可用</span></div>
+              <div class="hint">识别由随程序分发的 <b>PP-OCRv6 small</b> 模型（PaddleOCR / RapidOCR 同系，ONNX Runtime）提供，与 PixPin 同代 OCR；图片不离开本机。只有点击「翻译」或启用自动翻译时，才把识别出的文字发送给 MyMemory 免费在线接口（无需 API Key）。</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <div class="row-text"><div class="label">识别完成后</div><div class="hint">打开结果窗：可编辑、复制所选、重新识别与翻译；直接复制：只把识别文字写入剪贴板并保留截图覆盖层，不弹结果窗。</div></div>
+              <select id="ocrMode" class="select"><option value="window">打开 OCR 结果窗口</option><option value="copy">直接复制文字</option></select>
+            </div>
+            <div class="divider"></div>
+            <div class="row">
+              <div class="row-text"><div class="label">识别排版</div><div class="hint">普通文本逐行输出；表格按文字框位置聚类为 TSV，可直接粘贴到 Excel；代码保留换行并按左边界估算缩进（启发式，适合屏幕上的等宽代码，不保证复杂布局完全准确）。</div></div>
+              <select id="ocrFormat" class="select"><option value="text">普通文本</option><option value="table">表格 TSV</option><option value="code">代码（缩进）</option></select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="info-row"><div class="info-key">识别引擎</div><div class="info-val">PP-OCRv6 small ONNX（文本检测 DBNet + 文本行识别 CTC），RapidOCR Rust 核心 + ONNX Runtime CPU 本机推理</div></div>
+            <div class="divider"></div>
+            <div class="info-row"><div class="info-key">识别语言</div><div class="info-val">内置 18,708 字符多语言字表（简体 / 繁体中文、英文、日文、韩文、符号等），无需另装 Windows 语言包</div></div>
+            <div class="divider"></div>
+            <div class="info-row"><div class="info-key">识别对象</div><div class="info-val">选区的原始冻结画面，不包含后来画上的标注</div></div>
+            <div class="divider"></div>
+            <div class="info-row"><div class="info-key">模型与结果</div><div class="info-val">检测 / 识别 / 字表约 31 MB 嵌入程序，首次识别释放到数据目录并校验 SHA-256；打开独立 <b>OCR 结果窗口</b>，可编辑、选词复制、重新识别并与译文并排对照</div></div>
+            <div class="divider"></div>
+          <div class="info-row"><div class="info-key">触发方式</div><div class="info-val">工具条 OCR 图标、快捷键 <b>O</b>，或「更多 … → 识别文字（OCR）」</div></div>
+          </div>
+          <div class="card ocr-translate-card">
+            <div class="row">
+              <div class="row-text">
+                <div class="label">翻译目标语言</div>
+                <div class="hint">原文语言自动检测（英文 / 简体中文 / 日文 / 韩文）；若原文已经与目标语言相同，会自动改为翻译成另一种语言（中文 → 英文，其它 → 简体中文）。OCR 结果窗口里切换语言也会同步保存到这里。</div>
+              </div>
+              <select class="select" id="translateTarget" aria-label="翻译目标语言">
+                <option value="zh-CN">简体中文</option>
+                <option value="zh-TW">繁體中文</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+              </select>
+            </div>
+            <div class="divider"></div>
+            <div class="info-row"><div class="info-key">翻译服务</div><div class="info-val">MyMemory 公共免费接口（https://api.mymemory.translated.net），需要联网，无需 API Key；受公共免费额度限制，超时或额度用完会在结果窗口显示原因，不影响本机 OCR 与原图</div></div>
+          </div>
+          <div class="note-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></svg>
+            <div>首次识别会解压内嵌模型并初始化推理引擎，耗时略长；之后复用引擎。识别失败会显示原因并提供「重新识别」；手写、透视严重或极低对比度文字仍可能出错。长文本按 450 字节自动分段翻译；公式识别、表格结构与文档矫正仍属后续路线图。</div>
+          </div>
+        </section>
+
+        <!-- 关于 -->
+        <section class="panel" data-panel="about" hidden>
+          <div class="about-card card">
+            <img src="icon.png" alt="SnapCard 图标" class="about-icon" />
+            <div class="about-title">SnapCard <span class="ver-pill">v0.9.4</span></div>
+            <div class="about-sub">截图 · 标注 · 取色 · OCR · 贴图</div>
+            <div class="about-desc">Windows 桌面截图工具。按热键冻结全屏，拖拽框选或单击高亮窗口；PixPin 风白底工具条、蓝色圆形手柄、放大镜取色、离线 OCR，成图可复制、另存或置顶贴图。</div>
+            <div class="about-actions">
+              <button class="btn small" id="openDataDir" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z"/></svg>
+                打开数据目录
+              </button>
+            </div>
+            <div class="about-license">自由软件 · GNU GPL v3.0-only · 源码与许可证随仓库公开</div>
+          </div>
+          <div class="card update-card" id="updateCard">
+            <div class="update-head">
+              <div>
+                <div class="mini-title">软件更新</div>
+                <div class="update-intro">通过 BumpAPI 检查新版本，并强制校验 ECDSA P-256 签名；签名或哈希不符会拒绝更新。</div>
+              </div>
+              <button class="btn small" id="checkUpdateBtn" type="button">检查更新</button>
+            </div>
+            <div class="update-status" id="updateStatus">尚未检查更新</div>
+            <div class="update-meta" id="updateMeta"></div>
+            <div class="update-notes" id="updateNotes" hidden></div>
+            <div class="update-actions" id="updateActions" hidden>
+              <button class="btn small primary" id="downloadUpdateBtn" type="button">下载更新</button>
+              <button class="btn small primary" id="installUpdateBtn" type="button" hidden>安装更新并重启</button>
+              <span class="update-verified" id="updateVerified">已验签</span>
+            </div>
+            <div class="update-foot" id="updateFoot">启动约 6 秒后静默检查一次，断网或服务不可用不会弹窗打扰。发现新版时只在设置页与托盘提示；更新包还会核对 SHA-256，只有点击「安装更新并重启」才会退出并静默升级。</div>
+          </div>
+          <div class="card mini">
+            <div class="mini-title">存储位置</div>
+            <div class="kv"><span>偏好设置</span><span class="kv-desc mono">%APPDATA%\SnapCard\settings.json</span></div>
+            <div class="kv"><span>运行日志</span><span class="kv-desc mono">%APPDATA%\SnapCard\snapcard.log</span></div>
+            <div class="kv"><span>程序版本</span><span class="kv-desc">0.9.4 · 便携 / NSIS 安装版</span></div>
+            <div class="kv"><span>开源许可证</span><span class="kv-desc">GPL-3.0-only（完整 LICENSE 随程序分发）</span></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <button class="btn ghost reset" id="resetAll" type="button">恢复默认设置</button>
+        <div class="footer-right">
+          <span class="foot-hint">更改会即时保存并生效</span>
+          <button class="btn primary" id="closeBtn" type="button">完成</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="settings.js"></script>
+</body>
+</html>

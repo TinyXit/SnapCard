@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SnapCard",
+    "version": "0.9.4",
+  "identifier": "com.xiaojie.snapcard",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "XIAOJIE",
+    "copyright": "Copyright © 2026 XIAOJIE",
+    "category": "Utility",
+    "shortDescription": "SnapCard：截图、标注、OCR 识图、贴图，一气呵成",
+    "longDescription": "SnapCard 是一款开源的 Windows 桌面截图与贴图工具：按热键冻结全屏，拖拽框选或单击高亮窗口；支持矩形、椭圆、箭头、直线、画笔、荧光笔、文字、序号、马赛克、模糊、橡皮擦、撤销重做、放大镜取色和滚动长截图；离线 OCR、截屏翻译、本机截图历史、PNG/JPEG/WebP 保存与置顶贴图；保存成功后可直接粘贴最终成图，并经签名校验安全更新。",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "resources": {
+      "DirectML.dll": "DirectML.dll",
+      "../LICENSE": "LICENSE"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "compression": "lzma",
+        "startMenuFolder": "SnapCard"
+      },
+      "wix": {
+        "language": "zh-CN"
+      }
+    }
+  }
+}

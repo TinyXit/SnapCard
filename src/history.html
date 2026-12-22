@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnapCard 历史记录</title>
+  <link rel="stylesheet" href="history.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <img src="icon.png" alt="SnapCard" />
+        <div>
+          <h1>截图历史</h1>
+          <p>保留最近截图在本机 · 可复制、另存、置顶贴图，或把历史图片重新送入标注覆盖层</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="pill soft" id="policyPill">最多保留 30 张</span>
+        <span class="pill" id="countPill"><i></i>0 张</span>
+        <button type="button" class="btn ghost" id="closeBtn">关闭</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="list-pane">
+        <div class="list-head">
+          <div>
+            <div class="list-title">最近截图</div>
+            <div class="list-sub" id="dirHint">本机历史目录</div>
+          </div>
+          <button type="button" class="icon-btn" id="refreshBtn" title="刷新历史列表">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.8-3.7L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.8 3.7L20 15"/><path d="M20 20v-5h-5"/></svg>
+          </button>
+        </div>
+        <div id="historyList" class="list" role="listbox" aria-label="历史截图列表"></div>
+        <div class="list-foot">
+          <button type="button" class="btn small" id="openDirBtn">打开历史目录</button>
+          <button type="button" class="btn small ghost danger" id="clearBtn">清空全部</button>
+        </div>
+      </aside>
+
+      <section class="stage-pane">
+        <div class="stage-head">
+          <div class="stage-title">
+            <span class="dot"></span>
+            <span id="stageTitle">选择一张历史截图</span>
+            <span class="stage-dims" id="stageDims"></span>
+          </div>
+          <div class="stage-note" id="stageNote"></div>
+        </div>
+        <div class="preview-wrap" id="previewWrap">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>
+            </div>
+            <div class="empty-title" id="emptyTitle">还没有历史截图</div>
+            <div class="empty-desc" id="emptyDesc">按 F1 截图后，复制、另存或贴图时会自动保留在这里。</div>
+          </div>
+          <img id="previewImg" alt="历史截图预览" hidden />
+          <div id="previewLoading" class="preview-loading" hidden>正在加载原图…</div>
+        </div>
+        <div class="actionbar">
+          <div class="actions-primary">
+            <button type="button" class="btn primary" id="copyBtn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              复制图片
+            </button>
+            <button type="button" class="btn" id="saveBtn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+              另存为 PNG
+            </button>
+            <button type="button" class="btn" id="pinBtn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v5"/></svg>
+              置顶贴图
+            </button>
+            <button type="button" class="btn" id="reannotateBtn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a1.8 1.8 0 0 1 2.5 0l.9.9a1.8 1.8 0 0 1 0 2.5L8.6 18.8 4 20Z"/><path d="M14.5 6.1l3.4 3.4"/></svg>
+              重新标注
+            </button>
+          </div>
+          <button type="button" class="btn ghost danger" id="deleteBtn" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>
+            删除
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="foot-info" id="footInfo">上下方向键切换 · Ctrl+C 复制当前 · Delete 删除 · Esc 关闭</div>
+      <div class="foot-right"><span id="storageNote">截图历史只保存在本机</span></div>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="history.js"></script>
+</body>
+</html>

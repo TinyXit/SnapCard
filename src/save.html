@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>保存图像 · SnapCard</title>
+  <link rel="stylesheet" href="save.css" />
+</head>
+<body>
+  <div id="app" data-view="edit">
+    <main class="preview-pane">
+      <header class="preview-head">
+        <div class="preview-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 17l5-5 4 4 2.5-2.5L20 18"/></svg>
+          <span>图像预览</span>
+        </div>
+        <div class="preview-modes" role="group" aria-label="预览方式">
+          <button id="modeOriginal" type="button" class="active">原图</button>
+          <button id="modeEffect" type="button">保存效果<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l1.6-6.5L7 4.5l4 3.2L12 3l1 4.7 4-3.2.6 5L20 16l-4 4H8z"/></svg></button>
+        </div>
+      </header>
+      <div class="preview-stage">
+        <div id="previewLoading" class="preview-loading"><span class="spinner"></span><span>正在准备图像预览…</span></div>
+        <div id="previewError" class="preview-error hidden"></div>
+        <img id="previewImage" alt="待保存图像预览" draggable="false" />
+        <div id="previewBadge" class="preview-badge"></div>
+      </div>
+      <footer class="preview-foot">
+        <span id="sourceDims">—</span>
+        <span id="footMode">图像预览</span>
+      </footer>
+    </main>
+
+    <aside class="side-pane">
+      <section id="editPanel" class="side-view">
+        <header class="side-head"><h1>保存图像</h1></header>
+        <div class="side-scroll">
+          <div class="field-group">
+            <label class="field-label" for="dirInput">保存位置</label>
+            <div class="path-row">
+              <input id="dirInput" type="text" spellcheck="false" autocomplete="off" aria-label="保存位置" />
+              <button id="browseDir" type="button" class="icon-btn" title="选择文件夹" aria-label="选择文件夹">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 014.5 6h5l2 2H19a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              </button>
+            </div>
+            <div class="quick-row">
+              <button id="dirPictures" type="button" class="chip">默认目录</button>
+              <button id="dirDesktop" type="button" class="chip">桌面</button>
+              <span class="field-note">可编辑路径或选择文件夹</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fileName">文件名</label>
+            <div class="name-row">
+              <input id="fileName" type="text" spellcheck="false" autocomplete="off" maxlength="120" aria-label="文件名" />
+              <span id="extLabel" class="ext-pill">.png</span>
+            </div>
+            <div id="formatHint" class="field-note">PNG 格式为无损压缩，支持透明背景。</div>
+          </div>
+
+          <div class="section-sep"></div>
+          <div class="format-head">
+            <label class="field-label compact" for="formatSelect">保存格式</label>
+            <div class="format-controls">
+              <select id="formatSelect" aria-label="保存格式">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <div id="qualityGroup" class="quality-group">
+            <div class="quality-head"><label for="qualityRange">压缩质量</label><output id="qualityValue">90</output></div>
+            <input id="qualityRange" type="range" min="20" max="100" step="1" value="90" />
+            <div class="quality-scale"><span>更小体积</span><span>更清晰</span></div>
+          </div>
+
+          <div class="section-sep"></div>
+          <div class="resize-head">
+            <span class="field-label compact">调整大小</span>
+            <div class="mini-segment" role="group" aria-label="尺寸单位">
+              <button id="unitPixel" type="button" class="active">像素</button>
+              <button id="unitPercent" type="button">百分比</button>
+            </div>
+          </div>
+          <div id="pixelRow" class="dims-row">
+            <label class="dim-box"><span>宽</span><input id="widthInput" type="number" min="1" max="16384" step="1" /></label>
+            <span class="times">×</span>
+            <label class="dim-box"><span>高</span><input id="heightInput" type="number" min="1" max="16384" step="1" /></label>
+            <button id="lockRatio" type="button" class="lock-btn active" title="锁定宽高比" aria-label="锁定宽高比" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+            </button>
+            <button id="resetSize" type="button" class="icon-btn subtle" title="恢复原始尺寸" aria-label="恢复原始尺寸">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 111.8 7.5M4 5v5h5"/></svg>
+            </button>
+          </div>
+          <div id="percentRow" class="dims-row hidden">
+            <label class="dim-box percent-box"><input id="percentInput" type="number" min="1" max="800" step="1" /><span>%</span></label>
+            <span id="percentResult" class="percent-result"></span>
+            <button id="resetPercent" type="button" class="icon-btn subtle" title="恢复 100%" aria-label="恢复 100%">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 111.8 7.5M4 5v5h5"/></svg>
+            </button>
+          </div>
+          <div class="preset-row">
+            <span class="field-note" id="baseSizeText">原始尺寸 —</span>
+            <select id="sizePreset" aria-label="尺寸预设">
+              <option value="">预设</option>
+              <option value="100">100% 原始</option>
+              <option value="75">75%</option>
+              <option value="50">50%</option>
+              <option value="25">25%</option>
+            </select>
+          </div>
+          <div id="sizeWarning" class="size-warning hidden"></div>
+        </div>
+
+        <footer class="save-foot">
+          <div class="estimate-row">
+            <span>预估文件大小</span>
+            <strong id="estimateValue">计算中…</strong>
+          </div>
+          <div id="formError" class="form-error hidden" role="alert"></div>
+          <button id="saveBtn" type="button" class="primary-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>
+            <span>保存图像</span>
+          </button>
+          <div class="foot-links">
+            <button id="systemDialogBtn" type="button" class="link-btn">使用系统保存对话框</button>
+            <button id="cancelBtn" type="button" class="link-btn muted">取消</button>
+          </div>
+          <div class="key-hint">按 <kbd>Enter</kbd> 保存 · <kbd>Esc</kbd> 取消</div>
+        </footer>
+      </section>
+
+      <section id="savedPanel" class="side-view hidden">
+        <header class="side-head"><h1>保存完成</h1></header>
+        <div class="saved-body">
+          <div class="saved-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7"/></svg></div>
+          <h2>图像已保存</h2>
+          <div id="savedName" class="saved-name"></div>
+          <div id="savedDir" class="saved-dir"></div>
+          <div id="savedMeta" class="saved-meta"></div>
+          <button id="openFolderBtn" type="button" class="primary-btn soft">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 014.5 6h5l2 2H19a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            <span>打开文件夹</span>
+          </button>
+          <div class="result-actions">
+            <button id="copyFileBtn" type="button" class="result-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2h2"/></svg>
+              <span>复制图像文件</span>
+            </button>
+            <button id="copyPathBtn" type="button" class="result-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1 1"/><path d="M14 11a5 5 0 00-7.1 0l-2 2A5 5 0 0012 20.1l1-1"/></svg>
+              <span>复制文件路径</span>
+            </button>
+          </div>
+          <div id="savedActionToast" class="saved-action-toast" role="status"></div>
+        </div>
+        <footer class="saved-foot">
+          <label class="check-row"><input id="showResultCheck" type="checkbox" /><span class="custom-check"></span><span>保存后显示此页面</span></label>
+          <button id="doneBtn" type="button" class="outline-btn">完成</button>
+        </footer>
+      </section>
+    </aside>
+  </div>
+
+  <div id="overwriteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="overwriteTitle">
+    <div class="modal-card">
+      <div class="modal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17v.2"/></svg></div>
+      <h2 id="overwriteTitle">文件已经存在</h2>
+      <p id="overwriteText">是否覆盖原文件？</p>
+      <div class="modal-actions">
+        <button id="overwriteCancel" type="button" class="outline-btn">取消</button>
+        <button id="overwriteConfirm" type="button" class="danger-btn">覆盖保存</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="save.js"></script>
+</body>
+</html>

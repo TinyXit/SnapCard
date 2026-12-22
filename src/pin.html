@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnapCard Pin</title>
+  <link rel="stylesheet" href="pin.css" />
+</head>
+<body>
+  <div id="wrap" data-tauri-drag-region>
+    <img id="img" data-tauri-drag-region draggable="false" alt="" />
+    <div id="placeholder" data-tauri-drag-region>SnapCard</div>
+  </div>
+  <div id="menu" class="hidden">
+    <button type="button" data-act="copy">复制图片</button>
+    <button type="button" data-act="save">另存为…</button>
+    <button type="button" data-act="reset">重置缩放</button>
+    <div class="sep"></div>
+    <button type="button" data-act="close" class="danger">关闭贴图</button>
+  </div>
+  <div id="tip" class="hidden"></div>
+  <script src="pin.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "SnapCard 覆盖层、贴图与设置窗口的默认权限（大部分系统操作由 Rust 命令完成）",
+  "windows": ["overlay-*", "pin-*", "settings", "ocr-result", "history", "save-workbench"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging"
+  ]
+}
