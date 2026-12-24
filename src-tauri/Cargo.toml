@@ -1,6 +1,6 @@
 [package]
 name = "snapcard"
-version = "0.9.5"
+version = "0.9.6"
 description = "SnapCard 截图卡片：快、准、顺手的 Windows 截图与贴图工具"
 authors = ["XIAOJIE"]
 edition = "2021"

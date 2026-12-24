@@ -9,7 +9,7 @@ SnapCard 是自由软件，使用 **GNU General Public License v3.0（GPL-3.0-on
 - 安装包下载：Gitee 发行版 <https://gitee.com/ctsq/SnapCard/releases> / GitHub Releases <https://github.com/TinyAII/SnapCard/releases>
 - 问题反馈：请在对应平台的 Issues 中说明系统版本、SnapCard 版本、复现步骤和相关日志（日志可能包含本机路径，请先自行检查）。
 
-## 当前版本：v0.9.5
+## 当前版本：v0.9.6
 
 安装版通过 NSIS 安装到当前用户目录，可选择安装路径。解压后的程序只需要与同目录的 `DirectML.dll` 配套；完整 GPL 许可证随安装目录分发。
 
@@ -26,7 +26,7 @@ SnapCard 是自由软件，使用 **GNU General Public License v3.0（GPL-3.0-on
 - `Enter` 复制最终成图并完成；`Ctrl+S` 保存。
 - 保存成功后默认把**实际写盘的最终成图**同时复制到系统剪贴板。
 - 可选择自动静默保存、原生另存为对话框或独立保存工作台。
-- 保存目录跟随安装盘：本机安装在 `E:\截图\SnapCard` 时，默认成图在 `E:\截图\SnapCard截图`，历史原图/缩略图在 `E:\截图\SnapCard历史`，不占用默认 C 盘；用户仍可自选其他自定义目录。
+- 可见成图默认保存到系统「图片」目录（`%USERPROFILE%\Pictures`，例如 `C:\Users\XIAOJIE\Pictures`），在资源管理器左侧「图片」直接可见，不随安装盘改变；仍可自选其他目录。隐藏的内部历史与原图仍使用安装盘目录（本机为 `E:\截图\SnapCard历史`），与对外成图分开。
 - 本机截图历史可设置保留数量，支持查看、复制、删除与清空；只管理索引登记的自有文件。
 
 ### 离线 OCR、翻译与贴图
@@ -62,7 +62,7 @@ cargo tauri build --bundles nsis
 ```
 
 - 可执行文件：`src-tauri/target/release/snapcard.exe`
-- 安装器：`src-tauri/target/release/bundle/nsis/SnapCard_0.9.5_x64-setup.exe`
+- 安装器：`src-tauri/target/release/bundle/nsis/SnapCard_0.9.6_x64-setup.exe`
 - 运行测试：`cargo test --manifest-path src-tauri/Cargo.toml --lib`
 - `src-tauri/models/` 是离线 OCR 模型与字典；`src-tauri/DirectML.dll` 是 ONNX Runtime 的 DirectML 后端运行库，构建后需与 exe 同目录。
 - 安装后的程序使用 `--settings` 打开设置、`--capture` 作为截图冒烟入口、`--autostart` 静默驻留托盘。运行日志在 `%APPDATA%\SnapCard\snapcard.log`。

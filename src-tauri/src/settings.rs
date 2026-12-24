@@ -89,7 +89,7 @@ pub struct Settings {
     pub show_hints: bool,
     /// 取色格式：0 RGB / 1 HEX / 2 HSL。
     pub color_format: u8,
-    /// 默认保存目录（空字符串 = 每次弹出另存为对话框，从系统默认位置开始）。
+/// 可见成图保存目录；空字符串表示默认值，运行时解析为系统「图片」目录。
     pub save_dir: String,
     /// Ctrl+S 直接保存到 save_dir（save_dir 为空时仍回退到另存为对话框）。
     pub auto_save: bool,
@@ -176,45 +176,28 @@ fn same_directory_text(a: &str, b: &str) -> bool {
     )
 }
 
-/// 计算或校正默认保存目录（纯函数，便于单测）。
+/// 可见成图的默认保存目录：始终使用用户系统的「图片」目录（`%USERPROFILE%\Pictures`），
+/// 方便在资源管理器左侧直接找到，不因程序装在其它盘而藏到安装盘旁边。
 ///
-/// - 未配置或旧配置仍指向系统盘默认的 `%USERPROFILE%\Pictures`，且 SnapCard 安装在别的盘：
-///   改到安装目录同级的 `SnapCard截图`，保证位于安装盘且不在安装目录内部（卸载不删图）。
-/// - 安装在系统盘时，默认使用系统图片目录；用户主动选择的其它自定义目录保持不动。
-pub fn install_save_dir_for(value: &str, exe: &Path, pictures: &str, system_drive: &str) -> String {
+/// 空值使用系统图片目录；旧版自动生成的安装目录同级 `SnapCard截图` 也迁回图片目录；
+/// 用户主动选定的其它自定义目录（包括手动选择 C:\...\Pictures 或其它位置）保持不动。
+pub fn install_save_dir_for(value: &str, exe: &Path, pictures: &str, _system_drive: &str) -> String {
     let configured = value.trim().trim_matches('"');
-    let system = system_drive.trim().trim_end_matches(['\\', '/']).to_ascii_uppercase();
-    let install_drive = windows_drive_of(exe);
-    let on_system_drive = install_drive.as_deref() == Some(system.as_str());
-    let default_dir = if on_system_drive {
-        pictures.to_string()
-    } else if let Some(exe_dir) = exe.parent().filter(|dir| !dir.as_os_str().is_empty()) {
+    if configured.is_empty() || same_directory_text(configured, pictures) {
+        return pictures.to_string();
+    }
+    if let Some(exe_dir) = exe.parent().filter(|dir| !dir.as_os_str().is_empty()) {
         let base = exe_dir.parent().unwrap_or(exe_dir);
-        base.join("SnapCard截图").to_string_lossy().to_string()
-    } else {
-        pictures.to_string()
-    };
-    if configured.is_empty() {
-        return default_dir;
+        let retired_auto_default = base.join("SnapCard截图");
+        if same_directory_text(configured, &retired_auto_default.to_string_lossy()) {
+            return pictures.to_string();
+        }
     }
-    let pictures_drive = windows_drive_of(Path::new(pictures));
-    let configured_drive = windows_drive_of(Path::new(configured));
-    let legacy_default_on_other_drive = !on_system_drive
-        && same_directory_text(configured, pictures)
-        && configured_drive != install_drive
-        && configured_drive == pictures_drive;
-    if legacy_default_on_other_drive {
-        default_dir
-    } else {
-        configured.to_string()
-    }
+    configured.to_string()
 }
 
 pub fn default_install_save_dir() -> String {
-    let exe = std::env::current_exe().unwrap_or_default();
-    let pictures = crate::pictures_dir();
-    let system_drive = std::env::var("SystemDrive").unwrap_or_else(|_| "C:".into());
-    install_save_dir_for("", &exe, &pictures, &system_drive)
+    crate::pictures_dir()
 }
 
 /// 历史原图/缩略图的保存目录：非系统盘安装时与「SnapCard截图」并列放到安装盘上的「SnapCard历史」，
@@ -572,7 +555,7 @@ impl Settings {
                     let resolved = install_save_dir_for(&clean.save_dir, &exe, &pictures, &system_drive);
                     if resolved != clean.save_dir {
                         crate::debug_log(format!(
-                            "settings: save_dir moved from legacy system drive default {:?} to install-drive directory {:?}",
+                            "settings: save_dir moved from retired install-drive automatic default {:?} to system Pictures {:?}",
                             clean.save_dir, resolved
                         ));
                         clean.save_dir = resolved;
@@ -731,29 +714,39 @@ mod tests {
     }
 
     #[test]
-    fn save_dir_follows_install_drive_without_overriding_custom_choice() {
+    fn save_dir_defaults_to_system_pictures_and_preserves_custom_choice() {
         let pictures = r"C:\Users\Alice\Pictures";
         let installed_e = Path::new(r"E:\截图\SnapCard\snapcard.exe");
-        let expected_e = r"E:\截图\SnapCard截图";
-        assert_eq!(install_save_dir_for("", installed_e, pictures, "C:"), expected_e);
+        let retired_e = r"E:\截图\SnapCard截图";
+        assert_eq!(install_save_dir_for("", installed_e, pictures, "C:"), pictures);
         assert_eq!(
             install_save_dir_for(pictures, installed_e, pictures, "C:"),
-            expected_e,
-            "旧默认 C:\\Users\\...\\Pictures 在 E: 安装时迁到安装盘"
+            pictures,
+            "系统图片目录就是默认位置，安装在 E 盘也不改变"
         );
         assert_eq!(
-            install_save_dir_for(expected_e, installed_e, pictures, "C:"),
-            expected_e
+            install_save_dir_for(retired_e, installed_e, pictures, "C:"),
+            pictures,
+            "旧版随安装盘自动生成的目录迁回图片目录"
         );
         assert_eq!(
             install_save_dir_for(r"C:\MyShots", installed_e, pictures, "C:"),
             r"C:\MyShots",
-            "不是旧默认图片目录的自选路径保持不动"
+            "自选非默认目录保持不动"
+        );
+        assert_eq!(
+            install_save_dir_for(r"E:\我的截图收藏", installed_e, pictures, "C:"),
+            r"E:\我的截图收藏",
+            "用户主动选择 E 盘自定义目录保持不动"
         );
         let installed_d = Path::new(r"D:\Apps\SnapCard\snapcard.exe");
         assert_eq!(
             install_save_dir_for("", installed_d, pictures, "C:"),
-            r"D:\Apps\SnapCard截图"
+            pictures
+        );
+        assert_eq!(
+            install_save_dir_for(r"D:\Apps\SnapCard截图", installed_d, pictures, "C:"),
+            pictures
         );
         let installed_c = Path::new(r"C:\Users\Alice\AppData\Local\SnapCard\snapcard.exe");
         assert_eq!(install_save_dir_for("", installed_c, pictures, "C:"), pictures);

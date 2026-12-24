@@ -764,7 +764,7 @@
     });
     $('clearDir').addEventListener('click', () => {
       queuePersist({ saveDir: '' });
-      toast('已恢复到安装盘默认保存目录');
+      toast('已恢复到系统图片目录');
     });
 
     $('openDataDir').addEventListener('click', async () => {
